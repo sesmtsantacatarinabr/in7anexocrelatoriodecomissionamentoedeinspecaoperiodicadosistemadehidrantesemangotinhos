@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Inspeção de Hidrantes - IN 07 CBMSC</title>
+    <style>
+        :root {
+            --primary-color: #c62828;
+            --primary-hover: #b71c1c;
+            --secondary-color: #1565c0;
+            --text-color: #333;
+            --bg-color: #eceff1;
+            --card-bg: #ffffff;
+            --border-color: #b0bec5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #546e7a;
+            font-weight: bold;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+
+        .form-section h2 {
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .grid-4 { grid-template-columns: 2fr 1fr 1fr 2fr; }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #455a64;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="date"],
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cfd8dc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fff;
+        }
+
+        .form-group input:focus, textarea:focus {
+            border-color: var(--secondary-color);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cfd8dc;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .question-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eceff1;
+            gap: 15px;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-item label.pergunta {
+            font-size: 14px;
+            font-weight: 500;
+            color: #37474f;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            min-width: 120px;
+            justify-content: flex-end;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+        }
+
+        .declaration-box {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #424242;
+        }
+
+        /* Canvas de Assinatura */
+        .signature-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .signature-pad-wrapper {
+            border: 2px dashed #90a4ae;
+            background-color: #ffffff;
+            border-radius: 4px;
+            position: relative;
+            margin-bottom: 10px;
+            height: 150px;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .btn-clear-sig {
+            background-color: #eceff1;
+            color: #455a64;
+            border: 1px solid #cfd8dc;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-clear-sig:hover {
+            background-color: #cfd8dc;
+        }
+
+        /* Botões de Ação de Rodapé */
+        .actions-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: opacity 0.2s;
+            color: white;
+            text-align: center;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .btn-pdf { background-color: var(--primary-color); }
+        .btn-clear-all { background-color: #78909c; }
+
+        /* Estilos de Impressão / PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .actions-container, .btn-clear-sig {
+                display: none !important;
+            }
+            input[type="text"], input[type="email"], input[type="date"], input[type="number"], textarea {
+                border: none !important;
+                border-bottom: 1px solid #000 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                padding: 5px 0 !important;
+            }
+            .form-section {
+                border: none;
+                padding: 0;
+                margin-bottom: 20px;
+                background-color: transparent;
+            }
+            .question-item {
+                border-bottom: 1px solid #eee;
+                padding: 8px 0;
+            }
+            .declaration-box {
+                background-color: transparent;
+                border: 1px solid #000;
+            }
+            .signature-pad-wrapper {
+                border: 1px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Relatório de Inspeção de Hidrantes</h1>
+        <p>Instrução Normativa Nº 07 / CBMSC</p>
+    </div>
+
+    <form id="inspection-form">
+        
+        <!-- Dados Gerais -->
+        <div class="form-section">
+            <h2>Dados Gerais da Edificação e Responsáveis</h2>
+            
+            <div class="grid grid-4">
+                <div class="form-group"><label>Endereço</label><input type="text" id="endereco" required></div>
+                <div class="form-group"><label>Nº</label><input type="text" id="numero" required></div>
+                <div class="form-group"><label>Complemento</label><input type="text" id="complemento"></div>
+                <div class="form-group"><label>Bairro</label><input type="text" id="bairro" required></div>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="form-group"><label>Município - UF</label><input type="text" id="municipio" required></div>
+                <div class="form-group"><label>Ocupação e tipo (Tab. 1, Anexo B, IN 1 pt 2)</label><input type="text" id="ocupacao" required></div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="form-group"><label>Proprietário</label><input type="text" id="proprietario" required></div>
+                <div class="form-group"><label>E-mail do Proprietário</label><input type="email" id="email_prop"></div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="form-group"><label>Responsável Uso / Brigadista</label><input type="text" id="responsavel_uso"></div>
+                <div class="form-group"><label>E-mail do Responsável / Brigadista</label><input type="email" id="email_uso"></div>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="form-group"><label>Responsável Técnico (Comissionamento/Inspeção)</label><input type="text" id="responsavel_tec" required></div>
+                <div class="form-group"><label>Nº Registro Profissional</label><input type="text" id="registro_prof" required></div>
+                <div class="form-group"><label>E-mail do Responsável Técnico</label><input type="email" id="email_tec"></div>
+            </div>
+        </div>
+
+        <!-- 1. HIDRANTES/MANGOTINHO -->
+        <div class="form-section">
+            <h2>1. Hidrantes / Mangotinhos</h2>
+            
+            <div class="question-item">
+                <label class="pergunta">O sistema de hidrantes/mangotinhos atende ao leiaute da edificação conforme projeto técnico aprovado?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_1" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Todos os ambientes estão protegidos por hidrantes/mangotinhos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_2" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_2" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os hidrantes/mangotinhos estão instalados na posição correta, conforme projeto técnico aprovado?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_3" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_3" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os hidrantes/mangotinhos estão desobstruídos e sinalizados conforme a IN 7?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_4" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_4" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os hidrantes/mangotinhos estão sem vazamentos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_5" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_5" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">As mangueiras de incêndio estão em bom estado de conservação e possuem as demarcações de certificação?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_6" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_6" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os abrigos estão de acordo com os parâmetros da IN 7?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_7" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_7" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os abrigos possuem os equipamentos necessários (esguichos e chaves de mangueiras)?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q1_8" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q1_8" value="Não"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CONJUNTO BOMBA DE INCÊNDIO -->
+        <div class="form-section">
+            <h2>2. Conjunto Bomba de Incêndio (Bomba + Motor + Painel de controle e partida)</h2>
+
+            <div class="question-item">
+                <label class="pergunta">A bomba de incêndio está adequadamente instalada?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_1" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Existe bomba "jóquey" instalada? Caso positivo, a mesma está adequadamente instalada?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_2" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_2" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">A bomba de incêndio está em compartimento protegido contra o fogo?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_3" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_3" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">A bomba de incêndio está em compartimento sem acúmulo de materiais combustíveis?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_4" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_4" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">A bomba de incêndio está sem vazamentos? (teste)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_5" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_5" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">A bomba de incêndio está instalada com vazão e pressão de acordo com projeto técnico aprovado?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_6" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_6" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Os manômetros e pressostatos estão em boas condições e funcionando corretamente?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_7" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_7" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">As válvulas de bloqueio (exceto no cabeçote de testes, se houver) estão travadas e na posição correta?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_8" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_8" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">A fixação da bomba de incêndio está adequada?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_9" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_9" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Painel de sinalização corretamente instalado e em local com vigilância ou próximo à central de alarme?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q2_10" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q2_10" value="Não"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TUBULAÇÃO -->
+        <div class="form-section">
+            <h2>3. Tubulação</h2>
+
+            <div class="question-item">
+                <label class="pergunta">Tubulação sem danos mecânicos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_1" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Tubulação sem vazamentos? (teste)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_2" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_2" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Tubulação sem corrosão ou obstrução interna?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_3" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_3" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Tubulação adequadamente alinhada?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_4" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_4" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Tubulação aparente pintada na cor vermelha?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_5" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_5" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Suportes e braçadeiras adequados?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q3_6" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q3_6" value="Não"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. CONEXÃO DE RECALQUE -->
+        <div class="form-section">
+            <h2>4. Conexão de Recalque</h2>
+
+            <div class="question-item">
+                <label class="pergunta">Conexão de recalque está sinalizada?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q4_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q4_1" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Conexão de recalque está desobstruída?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q4_2" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q4_2" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Conexão de recalque está sem vazamentos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q4_3" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q4_3" value="Não"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. TANQUES E RESERVATÓRIOS -->
+        <div class="form-section">
+            <h2>5. Tanques e Reservatórios</h2>
+
+            <div class="question-item">
+                <label class="pergunta">Reservatório de incêndio possui volume adequado de acordo como projeto técnico aprovado?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q5_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q5_1" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Reservatório de incêndio possui válvulas completamente abertas?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q5_2" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q5_2" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">Reservatório de incêndio possui tubulação e válvulas adequadas?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q5_3" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q5_3" value="Não"> Não</label>
+                </div>
+            </div>
+            <div class="question-item">
+                <label class="pergunta">O reservatório está em compartimento protegido contra o fogo?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q5_4" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q5_4" value="Não"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. TESTE DE FUNCIONAMENTO DO SHP -->
+        <div class="form-section">
+            <h2>6. Teste de Funcionamento do SHP</h2>
+
+            <div class="question-item">
+                <label class="pergunta">A partida das motobombas ocorre de maneira automática, obedecendo aos demais parâmetros exigidos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="q6_1" value="Sim"> Sim</label>
+                    <label><input type="radio" name="q6_1" value="Não"> Não</label>
+                </div>
+            </div>
+            
+            <div class="question-item" style="align-items: center;">
+                <label class="pergunta">Teste de vazão. Qual o valor da vazão medida no hidrante menos favorável hidraulicamente?</label>
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <input type="number" id="vazao_medida" step="0.01" style="width: 100px; padding: 8px;" placeholder="Ex: 150">
+                    <span style="font-weight:bold; font-size:14px; color:#455a64;">L/min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- JUSTIFICATIVAS E CONCLUSÃO -->
+        <div class="form-section">
+            <h2>Justificativas Técnicas e Ateste</h2>
+            
+            <div class="form-group">
+                <label>Justificativas técnicas para não atendimento dos itens assinalados (a ser preenchido pelo Responsável Técnico):</label>
+                <textarea id="justificativas" placeholder="Descreva as justificativas técnicas aqui..."></textarea>
+            </div>
+
+            <div class="declaration-box">
+                Atesto, nesta data, que a instalação foi inspecionada e está em conformidade com as prescrições da IN 7, estando o proprietário e/ou o responsável pelo uso ciente(s) das responsabilidades referentes à manutenção e vistorias periódicas, conforme a NBR 13714.
+            </div>
+
+            <div class="grid grid-2" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Data da Inspeção / Ateste</label>
+                    <input type="date" id="data_inspecao" required>
+                </div>
+            </div>
+
+            <div class="signature-container">
+                <h3 style="font-size:14px; margin-bottom:10px; color:#455a64;">Assinatura do Responsável Técnico</h3>
+                <div class="signature-pad-wrapper">
+                    <canvas id="signature-pad"></canvas>
+                </div>
+                <button type="button" class="btn-clear-sig" id="clear-sig-btn">Limpar Assinatura</button>
+            </div>
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="actions-container">
+            <button type="button" class="btn btn-clear-all" id="clear-all-btn">Limpar Informações</button>
+            <button type="button" class="btn btn-pdf" id="download-pdf-btn">Extrair Relatório em PDF</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Configurações do Canvas de Assinatura
+    const canvas = document.getElementById('signature-pad');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizeCanvas() {
+        const tempImage = canvas.toDataURL();
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+        
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        const img = new Image();
+        img.src = tempImage;
+        img.onload = function() {
+            ctx.drawImage(img, 0, 0);
+        }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 300);
+
+    function draw(e) {
+        if (!isDrawing) return;
+        
+        let clientX, clientY;
+        if(e.touches) { 
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else { 
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        
+        lastX = x;
+        lastY = y;
+    }
+
+    function startDrawing(e) {
+        isDrawing = true;
+        let clientX, clientY;
+        if(e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+        const rect = canvas.getBoundingClientRect();
+        lastX = clientX - rect.left;
+        lastY = clientY - rect.top;
+    }
+
+    // Mouse Events
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mouseout', () => isDrawing = false);
+
+    // Touch Events
+    canvas.addEventListener('touchstart', (e) => {
+        startDrawing(e);
+        e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+        draw(e);
+        e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchend', () => isDrawing = false);
+
+    // Buttons
+    document.getElementById('clear-sig-btn').addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    document.getElementById('data_inspecao').valueAsDate = new Date();
+
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+        if(confirm("Deseja realmente limpar todos os dados do formulário?")) {
+            document.getElementById('inspection-form').reset();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('data_inspecao').valueAsDate = new Date();
+        }
+    });
+
+    document.getElementById('download-pdf-btn').addEventListener('click', () => {
+        window.print();
+    });
+</script>
+
+</body>
+</html>
